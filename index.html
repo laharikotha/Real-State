@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Real Estate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="padding-top: 70px;" data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70" tabindex="0">
+
+
+<!-- Navbar -->
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+  <div class="container">
+    <a class="navbar-brand" href="#">MyRealEstate</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navLinks">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#properties">Properties</a></li>
+        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Sections -->
+<section id="home" class="home-section text-white position-relative">
+  <!-- Background Video -->
+<video autoplay muted loop playsinline class="bg-video" preload="auto">
+  <source src="home.mp4" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Content -->
+  <div class="container text-center content">
+    <h1 class="display-4 fw-bold animated">Find Your Dream Home</h1>
+    <p class="lead">Browse thousands of properties with flexible search options.</p>
+
+  </div>
+</section>
+
+
+<section id="about" class="about-section-alt text-white">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      
+      <!-- Text Content -->
+      <div class="col-lg-6">
+        <h2 class="section-title-alt animate fadeInDown">Your Trusted Real Estate Partner</h2>
+        <p class="lead animate fadeInUp delay-1">
+          We help families and investors find the perfect property. Whether you're buying your first home or expanding your portfolio, our experienced agents are here to guide you.
+        </p>
+        
+        <!-- Animated Counters -->
+        <div class="counters mt-4">
+          <div class="counter animate fadeInUp delay-2">
+            <h3 class="count" data-target="10">0</h3>
+            <p>Years Experience</p>
+          </div>
+          <div class="counter animate fadeInUp delay-3">
+            <h3 class="count" data-target="500">0</h3>
+            <p>Properties Sold</p>
+          </div>
+          <div class="counter animate fadeInUp delay-4">
+            <h3 class="count" data-target="98">0</h3>
+            <p>Client Satisfaction (%)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="col-lg-6 text-center">
+        <img src="about2.jpeg" alt="About Real Estate" class="img-fluid rounded animate zoomIn delay-2" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+<video class="bg-video" autoplay muted loop>
+    <source src="service.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div class="container">
+    <h2 class="section-heading">Our Real Estate Services</h2>
+    <p class="section-subtitle">Tailored solutions for buyers, sellers, and investors</p>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-home"></i>
+        <h3>Buy Property</h3>
+        <p>Find your dream home with our expert agents who guide you through the buying process.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-dollar-sign"></i>
+        <h3>Sell Property</h3>
+        <p>Get top value for your property with professional listings, marketing, and negotiation.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-chart-line"></i>
+        <h3>Investment Guidance</h3>
+        <p>We offer real estate investment strategies to grow your portfolio and maximize returns.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-building"></i>
+        <h3>Commercial Leasing</h3>
+        <p>Secure ideal commercial spaces for your business with tailored leasing solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+ <section class="properties-section" id="properties">
+  <!-- Background Video -->
+  <video class="bg-video" autoplay muted loop>
+    <source src="pro.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div class="overlay"></div>
+
+  <!-- Content -->
+  <div class="content">
+    <h2 class="section-heading">Explore Featured Properties</h2>
+    <p class="section-subtitle">Find your perfect home or investment opportunity</p>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button onclick="filterProperties('all')">All</button>
+      <button onclick="filterProperties('house')">Houses</button>
+      <button onclick="filterProperties('apartment')">Apartments</button>
+      <button onclick="filterProperties('building')">Buildings</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="properties-grid">
+
+      <!-- House Cards -->
+      <div class="property-card" data-category="house">
+        <img src="familyhome.jpg" alt="Cozy Family House">
+        <div class="property-info">
+          <h3>Cozy Family House</h3>
+          <p>4 Bed • 3 Bath • 3500 sqft</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Located in a peaceful suburb, this home features a spacious backyard and modern kitchen.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" data-category="house">
+        <img src="Lhome.jpg" alt="Luxury Villa">
+        <div class="property-info">
+          <h3>Luxury Villa</h3>
+          <p>5 Bed • 4 Bath • 5000 sqft</p>
+         
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>This villa includes a private pool, smart home tech, and a beautiful sea view.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" data-category="house">
+        <img src="cottagehome.jpg" alt="Suburban Cottage">
+        <div class="property-info">
+          <h3>Suburban Cottage</h3>
+          <p>2 Bed •3 Bed • 2 Bath • 1800 sqft</p>
+          
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Perfect for small families, features a front porch and cozy fireplace.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apartment Cards -->
+      <div class="property-card" data-category="apartment">
+        <img src="a1.jpg" alt="Modern Apartment">
+        <div class="property-info">
+          <h3>Modern Apartment</h3>
+          <p>2 Bed • 2 Bath • 1200 sqft</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Located downtown, includes gym, concierge, and balcony view.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" data-category="apartment">
+        <img src="a2.jpg" alt="Studio Apartment">
+        <div class="property-info">
+          <h3>Studio Apartment</h3>
+          <p>1 Bed • 1 Bath • 600 sqft</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Compact and efficient space, perfect for singles or students.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" data-category="apartment">
+        <img src="a3.jpg" alt="Luxury Penthouse">
+        <div class="property-info">
+          <h3>Luxury Penthouse</h3>
+          <p>3 Bed • 3 Bath • 2000 sqft</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Top floor unit with panoramic views, private elevator, and designer kitchen.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Building Cards -->
+      <div class="property-card" data-category="building">
+        <img src="cbuilding.jpg" alt="Commercial Building">
+        <div class="property-info">
+          <h3>Commercial Building</h3>
+          <p>8 Units • 6,500 sqft</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Mixed retail/office space in high traffic zone.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" data-category="building">
+        <img src="Dbuilding.jpg" alt="Downtown Office">
+        <div class="property-info">
+          <h3>Downtown Office Building</h3>
+          <p>12 Offices • 8,000 sqft</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Fully leased, newly renovated commercial office space in city center.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" data-category="building">
+        <img src="m.jpg" alt="Mixed-Use Tower">
+        <div class="property-info">
+          <h3>Mixed-Use Tower</h3>
+          <p>15 Floors • Residential & Commercial</p>
+          <button class="details-btn" onclick="toggleDetails(this)">View Details</button>
+          <div class="property-details">
+            <p>Premium tower featuring shops, offices, and luxury apartments.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Script for Filtering -->
+ <script>
+  // Toggle property details
+  function toggleDetails(button) {
+    const details = button.nextElementSibling;
+    const isVisible = details.style.display === 'block';
+
+    details.style.display = isVisible ? 'none' : 'block';
+    button.textContent = isVisible ? 'View Details' : 'Hide Details';
+  }
+
+  // Filter property cards by category
+  function filterProperties(category) {
+    const cards = document.querySelectorAll('.property-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+
+<section class="blog-section" id="blog">
+  <!-- Background Video -->
+  <video autoplay muted loop class="bg-video">
+    <source src="blog1.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Blog Content Overlay -->
+  <div class="blog-content">
+    <h2 class="blog-heading">Real Estate Insights</h2>
+    <p class="blog-subheading">Tips, trends, and news for smart buyers and sellers</p>
+
+    <div class="blog-cards">
+      <!-- Card 1 -->
+      <div class="blog-card">
+        <img src="b1.webp" alt="First Time Buyers">
+        <div class="blog-info">
+          <h3>Tips for First-Time Homebuyers</h3>
+          <p>Explore essential steps before purchasing your first property and how to avoid common pitfalls.</p>
+          <span class="read-more">Read More →</span>
+          <div class="blog-details">
+            <p>Before buying, get pre-approved, understand hidden costs (tax, maintenance), research neighborhoods, and work with a trusted agent. Don't skip inspections or overextend your budget.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="blog-card">
+        <img src="s.png" alt="Investment Strategies">
+        <div class="blog-info">
+          <h3>Real Estate Investment Strategies</h3>
+          <p>Discover smart ways to generate passive income through rental and commercial properties.</p>
+          <span class="read-more">Read More →</span>
+          <div class="blog-details">
+            <p>Start with rental income, consider REITs or commercial spaces, diversify your portfolio, analyze ROI, and stay updated with market shifts and tax benefits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="blog-card">
+        <img src="2025.webp" alt="Market Trends">
+        <div class="blog-info">
+          <h3>2025 Housing Market Trends</h3>
+          <p>Stay updated on the latest pricing trends, mortgage rates, and top-performing locations.</p>
+          <span class="read-more">Read More →</span>
+          <div class="blog-details">
+            <p>Expect moderate price growth, flexible mortgage products, and a surge in suburban demand due to remote work. Eco-friendly and smart homes are gaining popularity.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="blog-card">
+        <img src="i.jpg" alt="Interior Design">
+        <div class="blog-info">
+          <h3>Top Interior Design Trends 2025</h3>
+          <p>Discover the latest in smart living spaces, eco-friendly finishes, and AI-assisted home layouts.</p>
+          <span class="read-more">Read More →</span>
+          <div class="blog-details">
+            <p>Designs favor minimalism, biophilic elements, recycled materials, and AI-driven automation for lighting, temperature, and furniture optimization. Personal wellness zones are also trending.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript to toggle Read More -->
+<script>
+  document.querySelectorAll('.read-more').forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      const card = this.closest('.blog-card');
+      card.classList.toggle('expanded');
+      this.classList.toggle('active');
+      this.textContent = card.classList.contains('expanded') ? 'Read Less ←' : 'Read More →';
+    });
+  });
+</script>
+<section id="contact" class="contact-fullscreen">
+  <div class="contact-left">
+    <div class="overlay">
+      <h2>Get in Touch</h2>
+      <p>Your dream home is just a message away.</p>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3>Contact Us</h3>
+    <form action="https://formspree.io/f/your-form-id" method="POST" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="text" name="phone" placeholder="Phone Number" />
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  &copy; 2025 MyRealEstate. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+
+<script>
+  // Counter animation
+  const counters = document.querySelectorAll('.count');
+  const speed = 200; // Lower is faster
+
+  const animateCount = (counter) => {
+    const updateCount = () => {
+      const target = +counter.getAttribute('data-target');
+      const count = +counter.innerText;
+      const increment = target / speed;
+
+      if (count < target) {
+        counter.innerText = Math.ceil(count + increment);
+        setTimeout(updateCount, 10);
+      } else {
+        counter.innerText = target;
+      }
+    };
+    updateCount();
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.6 });
+
+  counters.forEach(counter => observer.observe(counter));
+</script>
+
+</body>
+</html>
